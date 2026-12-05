@@ -1,3 +1,4 @@
+<img src="koi/koi.gif" width="256" alt="My koi" />
 </P> I like to build stuff.</P> 
 </P> Building AI systems that scale. </P>
 
