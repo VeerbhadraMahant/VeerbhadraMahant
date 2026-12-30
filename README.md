@@ -40,10 +40,6 @@
 
 <img src="assets/languages.svg" width="410" alt="Top languages in public repositories."> <img src="assets/recent.svg" width="410" alt="Latest merged pull requests.">
 
-<img src="koi/koi.gif" width="256" alt="A koi drawn from my contributions">
-
-<sub>The koi eats commits. Please keep the koi fed.</sub>
-
 <img src="assets/head-trophies.svg" width="880" alt="Trophies">
 
 <img src="assets/trophies.svg" width="880" alt="First prize at Synapse 1.0 and AiMSA x GfG Web Sprint, 1st Runner-up at Health-a-thon 2026, finalist at International Innovation Challenge 3.0.">
