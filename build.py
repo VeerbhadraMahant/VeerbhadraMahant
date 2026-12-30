@@ -334,24 +334,23 @@ def ragflow():
     c.save('ragflow')
 
 
-def opensource():
-    rows = [('RAGFlow #24386', 'Stopped reissued Airtable links re-processing unchanged records'),
-            ('RAGFlow #24384', 'Rejoined words hyphenated on consecutive PDF lines'),
-            ('ChurchCRM #13344', 'Plain-text API keys became SHA-256 hashes, existing keys kept working'),
-            ('ChurchCRM #13339', 'Core admins now need finance access to open finance pages'),
-            ('NestNAS #88', 'Fixed data races in Go tests and put the race detector in CI'),
-            ('AuralisOS #101', 'Closed a path traversal in a script that runs as root'),
-            ('AI-dev-assistant #1853', 'Merged two disagreeing dead-code checks into one that works')]
-    c = Card(880, 446, 'Selected merged pull requests. ' + '. '.join(f'{r}: {t}' for r, t in rows))
+def opensource(nodes):
+    """The newest merged pull requests in other people's repos, redrawn every hour."""
+    rows = [(f'{n["repository"]["name"]} #{n["number"]}', n['title']) for n in nodes]
+    c = Card(880, 54 + max(len(rows), 1) * 56, 'Latest merged pull requests. ' + '. '.join(f'{r}: {t}' for r, t in rows))
     c.add(c.plate(SAND))
     for i, (repo, what) in enumerate(rows):
         y = 26 + i * 56
         kind, fill = (('circle', TERRA), ('square', COBALT), ('triangle', TEAL))[i % 3]
+        if width(what, 16) > 540:  # cut long titles rather than shrink them
+            while width(what + '...', 16) > 540:
+                what = what[:-1]
+            what = what.rstrip() + '...'
         c.add(f'<g class="in" style="animation-delay:{i * .12}s">',
               f'<rect x="26" y="{y}" width="822" height="44" rx="4" fill="{SAND2}" stroke="{INK}" stroke-width="3"/>',
               shape(kind, 50, y + 22, 9, fill, 'turn' if kind == 'square' else 'pop', i * -.4),
               c.text(repo, 74, y + 28, 17, INK, 800, maxw=200),
-              c.text(what, 292, y + 28, 16, INK, 400, maxw=540), '</g>')
+              c.text(what, 292, y + 28, 16, INK, 400), '</g>')
     c.add(c.frame())
     c.save('opensource')
 
@@ -705,7 +704,7 @@ def main():
                                         {'occurredAt': '2025-01-01T08:00:00Z', 'commitCount': 9}]}}
     assert per_day([repo, repo], [{'date': '2026-01-01'}, {'date': '2026-01-02'}]) == {'2026-01-01': 4, '2026-01-02': 0}
 
-    for draw in (hero, numbers, projects, opensource, ragflow, trophies, experience, tools, contact, buttons, footer):
+    for draw in (hero, numbers, projects, ragflow, trophies, experience, tools, contact, buttons, footer):
         draw()
     heading('work', 'Work', 'Eight builds, each with a number.', TERRA)
     heading('oss', 'Open source', 'Fixes that other people agreed to keep.', TEAL)
@@ -728,7 +727,9 @@ def main():
     ticker(data['merged']['issueCount'])
     languages(data['user']['repositories']['nodes'])
     # search cannot sort by merge date, so sort here
-    recent(sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)[:5])
+    latest = sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)
+    opensource(latest[:6])
+    recent(latest[:5])
 
 
 if __name__ == '__main__':
