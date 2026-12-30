@@ -194,17 +194,11 @@ def picture(name, x, y, w):
 def hero():
     c = Card(880, 440, 'Veerbhadra Mahant. Software developer in Pune who builds AI and backend systems, then tries to break them.')
     c.add(c.plate(COBALT))
-    # composition on the right
-    c.add(shape('circle', 700, 165, 112, OCHRE, 'pop'),
-          shape('square', 795, 300, 52, TERRA, 'turn'),
-          shape('quarter', 590, 330, 40, TEAL, 'quarter'),
-          shape('half', 640, 66, 46, CREAM, 'flip'),
-          shape('circle', 822, 66, 20, ORANGE, 'float'))
-    for i, r in enumerate((138, 160)):
-        c.add(f'<g class="a spin" style="animation-duration:{24 + 12 * i}s"><circle cx="700" cy="165" r="{r}" fill="none" stroke="{CREAM}" stroke-width="2" stroke-dasharray="3 {13 + 6 * i}" opacity=".6"/></g>')
-    c.add(mascot('circle', 700, 170, 58, TERRA),
-          mascot('square', 612, 236, 34, GRASS, -1.4),
-          mascot('triangle', 784, 210, 44, CREAM, -2.8))
+    # the portrait, in a plain ringed circle
+    face = base64.b64encode((ROOT / 'art' / 'portrait-600.webp').read_bytes()).decode()
+    c.add('<clipPath id="face"><circle cx="705" cy="216" r="150"/></clipPath>',
+          f'<image href="data:image/webp;base64,{face}" x="555" y="66" width="300" height="300" clip-path="url(#face)"/>',
+          f'<circle cx="705" cy="216" r="150" fill="none" stroke="{CREAM}" stroke-width="8"/>')
     c.add(c.text('Hi, I am', 46, 72, 26, OCHRE, 600))
     c.add(c.text('Veerbhadra', 42, 160, 86, CREAM, 800, maxw=480, drop=.1))
     c.add(c.text('Mahant.', 42, 244, 86, CREAM, 800, drop=.55))
