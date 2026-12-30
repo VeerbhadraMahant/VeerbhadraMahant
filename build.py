@@ -614,7 +614,7 @@ def commits(counts):
         if when.day == 1 or i == 0 and (when + timedelta(days=2)).month == when.month:
             c.add(c.text(when.strftime('%b'), x - step / 2 + 3, base + 36, 12, MUTED, 600))
     c.add(f'<rect x="28" y="{base}" width="824" height="3" fill="{INK}"/>', c.frame())
-    c.save('commits')
+    c.save('commits-line')
 
 
 def languages(repos):
