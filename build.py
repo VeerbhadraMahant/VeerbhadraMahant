@@ -318,6 +318,21 @@ def projects():
         c.save(f'project-{slug.lower()}')
 
 
+def ragflow():
+    """The big open source card: the merged RAGFlow fix, on its own."""
+    c = Card(880, 230, 'RAGFlow: open-source RAG engine with 96.8k GitHub stars. Merged pull request 24386 stops reissued Airtable attachment links from reprocessing unchanged records.')
+    c.add(c.plate(COBALT), shape('circle', 812, 64, 34, OCHRE, 'pop'),
+          c.text('RAGFlow', 36, 76, 58, CREAM, 800, maxw=440),
+          c.text('Open-source RAG engine, 96.8k GitHub stars', 38, 106, 20, CREAM, 600, maxw=440),
+          c.text('96.8k', 36, 190, 62, OCHRE, 800),
+          c.text('stars on the project', 40 + width('96.8k', 62, 800), 190, 18, CREAM, 600),
+          f'<rect x="478" y="36" width="370" height="152" rx="4" fill="{SAND2}" stroke="{INK}" stroke-width="4"/>',
+          c.text('Merged: PR #24386', 500, 74, 22, INK, 800, maxw=330),
+          c.wrap('Stopped reissued Airtable attachment links from making unchanged records process again on every sync.', 500, 106, 17, INK, 330),
+          c.frame())
+    c.save('ragflow')
+
+
 def opensource():
     rows = [('RAGFlow #24386', 'Stopped reissued Airtable links re-processing unchanged records'),
             ('ChurchCRM #13344', 'Plain-text API keys became SHA-256 hashes, existing keys kept working'),
@@ -611,7 +626,7 @@ def main():
     demo = [{'contributionCount': n} for n in (1, 1, 1, 0, 2, 2, 0)]
     assert streaks(demo) == (2, 3) and streaks(demo[:-1]) == (2, 3) and streaks(demo[:4]) == (3, 3)
 
-    for draw in (hero, ticker, numbers, projects, opensource, trophies, experience, tools, contact, buttons, footer):
+    for draw in (hero, ticker, numbers, projects, opensource, ragflow, trophies, experience, tools, contact, buttons, footer):
         draw()
     heading('work', 'Work', 'Eight builds, each with a number.', TERRA)
     heading('oss', 'Open source', 'Fixes that other people agreed to keep.', TEAL)
