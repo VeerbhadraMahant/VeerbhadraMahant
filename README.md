@@ -42,7 +42,7 @@
 
 <img src="assets/contributions.svg" width="880" alt="Contribution map for the last year.">
 
-<img src="assets/commits.svg" width="880" alt="Commits on each of the last 31 days.">
+<img src="assets/commits.svg" width="880" alt="Commits on each of the last 75 days.">
 
 <img src="assets/languages.svg" width="410" alt="Top languages in public repositories."> <img src="assets/recent.svg" width="410" alt="Latest merged pull requests.">
 
