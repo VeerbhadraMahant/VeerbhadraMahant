@@ -607,10 +607,11 @@ def commits(counts):
             c.add(c.text(str(when.day), x, base + 18, 11, INK, 600, 'middle'))
         if n:
             c.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{TERRA if n == top else COBALT}" stroke="{SAND}" stroke-width="2"/>')
-            # label only peaks and the latest day, so numbers never sit on the line
-            if i == len(values) - 1 or n > max(values[max(i - 3, 0):i], default=0) and n >= max(values[i + 1:i + 4], default=0):
+            # label only peaks, so numbers never sit on each other or the line
+            if n > max(values[max(i - 3, 0):i], default=0) and n >= max(values[i + 1:i + 4], default=0):
                 c.add(c.text(str(n), x, y - 10, 12, INK, 800, 'middle'))
-        if i == 0 or when.day == 1:
+        # the first month is skipped when the next one starts right beside it
+        if when.day == 1 or i == 0 and (when + timedelta(days=2)).month == when.month:
             c.add(c.text(when.strftime('%b'), x - step / 2 + 3, base + 36, 12, MUTED, 600))
     c.add(f'<rect x="28" y="{base}" width="824" height="3" fill="{INK}"/>', c.frame())
     c.save('commits')
