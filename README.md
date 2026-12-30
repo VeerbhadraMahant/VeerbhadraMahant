@@ -28,7 +28,7 @@
 
 <a href="https://github.com/infiniflow/ragflow"><img src="assets/ragflow.svg" width="880" alt="RAGFlow: open-source RAG engine with 96.8k stars. Merged pull requests 24386 and 24384 fix reissued Airtable attachment links and hyphenated PDF text."></a>
 
-<a href="https://github.com/search?q=author%3AVeerbhadraMahant+is%3Apr+is%3Amerged+-user%3AVeerbhadraMahant&type=pullrequests"><img src="assets/opensource.svg" width="880" alt="Selected merged pull requests in RAGFlow, ChurchCRM, NestNAS, AuralisOS and AI-dev-assistant."></a>
+<a href="https://github.com/search?q=author%3AVeerbhadraMahant+is%3Apr+is%3Amerged+-user%3AVeerbhadraMahant&type=pullrequests"><img src="assets/opensource.svg" width="880" alt="My latest merged pull requests in other people's repositories."></a>
 
 <img src="assets/head-github.svg" width="880" alt="GitHub">
 
@@ -50,7 +50,7 @@
 
 <img src="assets/head-experience.svg" width="880" alt="Experience">
 
-<img src="assets/experience.svg" width="880" alt="Software developer intern at BHSSYEN; Technical Lead and AI and Data Science Executive at MLSC PCCOE; Technical Executive at the International Relations Cell.">
+<img src="assets/experience.svg" width="880" alt="Looking for opportunities. Software developer intern at BHSSYEN; Technical Lead and AI and Data Science Executive at MLSC PCCOE; Technical Executive at the International Relations Cell.">
 
 <img src="assets/head-tools.svg" width="880" alt="Tools">
 
