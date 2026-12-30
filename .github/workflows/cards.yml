@@ -1,0 +1,33 @@
+name: Redraw cards
+
+on:
+  schedule:
+    - cron: "35 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.py, tools/**, art/**, .github/workflows/cards.yml]
+
+permissions:
+  contents: write
+
+# Shares a group with the koi job so the two never push at the same time.
+concurrency: koi
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 build.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit the cards if they changed
+        run: |
+          git add assets
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "cards: redraw"
+          git pull --quiet --rebase
+          git push --quiet
