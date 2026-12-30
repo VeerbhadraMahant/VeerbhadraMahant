@@ -9,7 +9,7 @@
 <a href="https://leetcode.com/u/Veerbhadra_Mahant/"><img src="assets/btn-leetcode.svg" width="160" alt="LeetCode"></a>
 <a href="mailto:veerbhadramahant59@gmail.com"><img src="assets/btn-email.svg" width="160" alt="Email"></a>
 
-<img src="assets/ticker.svg" width="880" alt="Runner-up at Health-a-thon 2026, first prize at Synapse 1.0 and AiMSA x GfG Web Sprint, 32 merged open source PRs.">
+<img src="assets/ticker.svg" width="880" alt="Runner-up at Health-a-thon 2026, first prize at Synapse 1.0 and AiMSA x GfG Web Sprint, merged open source PRs.">
 
 <img src="assets/numbers.svg" width="880" alt="33 ms p95 at 1,000 callers, 0.963 macro F0.5, 490+ tests, 2,000+ hackathon participants.">
 
@@ -34,15 +34,6 @@
 
 <a href="https://github.com/search?q=author%3AVeerbhadraMahant+is%3Apr+is%3Amerged+-user%3AVeerbhadraMahant&type=pullrequests"><img src="assets/opensource.svg" width="880" alt="Selected merged pull requests in RAGFlow, ChurchCRM, NestNAS, AuralisOS and AI-dev-assistant."></a>
 
-[RAGFlow #24386](https://github.com/infiniflow/ragflow/pull/24386) |
-[ChurchCRM #13344](https://github.com/ChurchCRM/CRM/pull/13344) |
-[ChurchCRM #13339](https://github.com/ChurchCRM/CRM/pull/13339) |
-[NestNAS #88](https://github.com/Saransh-Jainbu/NestNAS/pull/88) |
-[AuralisOS #101](https://github.com/Swatikantamishra8/AuralisOS/pull/101) |
-[AI-dev-assistant #1853](https://github.com/imDarshanGK/AI-dev-assistant/pull/1853) |
-[EventBuddy #205](https://github.com/TGW-Innovators/EventBuddy-TGW/pull/205) |
-[LeadOrbit #813](https://github.com/Kuldeeep18/LeadOrbit/pull/813)
-
 <br>
 
 <img src="assets/head-github.svg" width="880" alt="GitHub">
@@ -50,6 +41,8 @@
 <img src="assets/stats.svg" width="410" alt="GitHub stats for the last year."> <img src="assets/streak.svg" width="410" alt="Current and longest contribution streak.">
 
 <img src="assets/contributions.svg" width="880" alt="Contribution map for the last year.">
+
+<img src="assets/commits.svg" width="880" alt="Commits on each of the last 31 days.">
 
 <img src="assets/languages.svg" width="410" alt="Top languages in public repositories."> <img src="assets/recent.svg" width="410" alt="Latest merged pull requests.">
 

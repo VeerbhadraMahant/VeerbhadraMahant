@@ -2,7 +2,7 @@ name: Redraw cards
 
 on:
   schedule:
-    - cron: "35 */3 * * *"  # every 3 hours, so the stats match the profile
+    - cron: "35 * * * *"  # hourly
   workflow_dispatch:
   push:
     branches: [main]

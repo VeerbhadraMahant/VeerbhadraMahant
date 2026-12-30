@@ -13,12 +13,13 @@ import os
 import random
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from xml.dom import minidom
 from xml.sax.saxutils import escape
 
 USER = 'VeerbhadraMahant'
+DAYS = 31  # span of the commits-per-day graph
 ROOT = Path(__file__).parent
 OUT = ROOT / 'assets'
 
@@ -227,9 +228,9 @@ def hero():
     c.save('hero')
 
 
-def ticker():
+def ticker(merged):
     items = ['1st Runner-up, Health-a-thon 2026', '1st prize, Synapse 1.0', '1st prize, AiMSA x GfG Web Sprint',
-             'Finalist, International Innovation Challenge 3.0', '32 merged PRs in open source',
+             'Finalist, International Innovation Challenge 3.0', f'{merged} merged PRs in open source',
              'Technical Lead, MLSC PCCOE']
     c = Card(880, 56, 'Highlights: ' + '; '.join(items))
     marks = [('circle', OCHRE), ('square', ORANGE), ('triangle', TERRA), ('quarter', TEAL)]
@@ -465,8 +466,9 @@ def footer():
 
 # ---------------------------------------------------------------- live cards
 
-QUERY = """query($login:String!,$q:String!){
+QUERY = """query($login:String!,$q:String!,$from:DateTime!){
  user(login:$login){
+  month:contributionsCollection(from:$from){commitContributionsByRepository(maxRepositories:100){contributions(first:100){nodes{occurredAt commitCount}}}}
   followers{totalCount}
   all:repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount}
   repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){
@@ -479,7 +481,7 @@ QUERY = """query($login:String!,$q:String!){
 
 def fetch():
     body = {'query': QUERY, 'variables': {
-        'login': USER, 'q': f'author:{USER} is:pr is:merged is:public -user:{USER} sort:updated-desc'}}
+        'login': USER, 'from': f'{date.today() - timedelta(days=DAYS)}T00:00:00Z', 'q': f'author:{USER} is:pr is:merged is:public -user:{USER} sort:updated-desc'}}
     req = urllib.request.Request('https://api.github.com/graphql', json.dumps(body).encode(),
                                  {'Authorization': f'bearer {os.environ["GH_TOKEN"]}', 'User-Agent': 'profile-cards'})
     with urllib.request.urlopen(req, timeout=60) as res:
@@ -575,6 +577,40 @@ def contributions(weeks, total):
     c.save('contributions')
 
 
+def per_day(repos, days):
+    """Commits on each of `days`, summed over every repository."""
+    counts = {d['date']: 0 for d in days}
+    for repo in repos:
+        for node in repo['contributions']['nodes']:
+            day = node['occurredAt'][:10]
+            if day in counts:
+                counts[day] += node['commitCount']
+    return counts
+
+
+def commits(counts):
+    total, top = sum(counts.values()), max(counts.values()) or 1
+    c = Card(880, 320, f'Commits per day, last {len(counts)} days: {total} in total. '
+             + ', '.join(f'{d}: {n}' for d, n in counts.items() if n))
+    c.css = ('.rise{transform-box:fill-box;transform-origin:center bottom;animation:rise .9s cubic-bezier(.23,1,.32,1) backwards}'
+             '@keyframes rise{from{transform:scaleY(0)}}')
+    c.add(c.plate(SAND), c.text('Commits, day by day', 28, 46, 28, INK, 800),
+          c.text(f'{total:,} in the last {len(counts)} days', 846, 44, 16, MUTED, 600, 'end'))
+    base, tall, step = 266, 170, 824 / len(counts)
+    for i, (day, n) in enumerate(counts.items()):
+        x, when = 28 + i * step, date.fromisoformat(day)
+        h = max(round(tall * n / top), 5 if n else 2)
+        fill = TERRA if n == top else (COBALT, TEAL)[i % 2] if n else MUTED
+        c.add(f'<rect class="rise" style="animation-delay:{i * .025:.3f}s" x="{x + 3:.1f}" y="{base - h}" width="{step - 6:.1f}" height="{h}" fill="{fill}"/>',
+              c.text(str(when.day), x + step / 2, base + 18, 11, INK, 600, 'middle'))
+        if n:
+            c.add(c.text(str(n), x + step / 2, base - h - 6, 11, INK, 800, 'middle', maxw=step - 2))
+        if i == 0 or when.day == 1:
+            c.add(c.text(when.strftime('%b'), x + 3, base + 36, 12, MUTED, 600))
+    c.add(f'<rect x="28" y="{base}" width="824" height="3" fill="{INK}"/>', c.frame())
+    c.save('commits')
+
+
 def languages(repos):
     sizes = {}
     for repo in repos:
@@ -625,12 +661,15 @@ def main():
     # self-check for the only real logic here
     demo = [{'contributionCount': n} for n in (1, 1, 1, 0, 2, 2, 0)]
     assert streaks(demo) == (2, 3) and streaks(demo[:-1]) == (2, 3) and streaks(demo[:4]) == (3, 3)
+    repo = {'contributions': {'nodes': [{'occurredAt': '2026-01-01T08:00:00Z', 'commitCount': 2},
+                                        {'occurredAt': '2025-01-01T08:00:00Z', 'commitCount': 9}]}}
+    assert per_day([repo, repo], [{'date': '2026-01-01'}, {'date': '2026-01-02'}]) == {'2026-01-01': 4, '2026-01-02': 0}
 
-    for draw in (hero, ticker, numbers, projects, opensource, ragflow, trophies, experience, tools, contact, buttons, footer):
+    for draw in (hero, numbers, projects, opensource, ragflow, trophies, experience, tools, contact, buttons, footer):
         draw()
     heading('work', 'Work', 'Eight builds, each with a number.', TERRA)
     heading('oss', 'Open source', 'Fixes that other people agreed to keep.', TEAL)
-    heading('github', 'GitHub', 'Redrawn every night by a small robot.', COBALT)
+    heading('github', 'GitHub', '', COBALT)
     heading('trophies', 'Trophies', 'Proof that sleep is optional.', ORANGE, INK)
     heading('experience', 'Experience', 'Where I have been useful.', BROWN)
     heading('tools', 'Tools', 'Things I reach for.', INK)
@@ -643,6 +682,8 @@ def main():
     stats(data)
     streak(days)
     contributions(calendar['weeks'], calendar['totalContributions'])
+    commits(per_day(data['user']['month']['commitContributionsByRepository'], days[-DAYS:]))
+    ticker(data['merged']['issueCount'])
     languages(data['user']['repositories']['nodes'])
     # search cannot sort by merge date, so sort here
     recent(sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)[:5])
