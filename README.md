@@ -13,8 +13,6 @@
 
 <img src="assets/numbers.svg" width="880" alt="33 ms p95 at 1,000 callers, 0.963 macro F0.5, 490+ tests, 2,000+ hackathon participants.">
 
-<br><br>
-
 <img src="assets/head-work.svg" width="880" alt="Work">
 
 <a href="https://github.com/VeerbhadraMahant/loanloop"><img src="assets/project-loanloop.svg" width="410" alt="Loanloop: voice AI agent for loan servicing, 33 ms p95 at 1,000 callers."></a>
@@ -26,15 +24,11 @@
 <a href="https://github.com/VeerbhadraMahant/Fresight"><img src="assets/project-fresight.svg" width="410" alt="FreightSight: freight rate forecasting and vessel tracking."></a>
 <a href="https://github.com/VeerbhadraMahant/Matruseva"><img src="assets/project-matruseva.svg" width="410" alt="Matrusetu: clinic software for OB-GYN practices, 170+ tests."></a>
 
-<br><br>
-
 <img src="assets/head-oss.svg" width="880" alt="Open source">
 
 <a href="https://github.com/infiniflow/ragflow"><img src="assets/ragflow.svg" width="880" alt="RAGFlow: open-source RAG engine with 96.8k stars. Merged pull requests 24386 and 24384 fix reissued Airtable attachment links and hyphenated PDF text."></a>
 
 <a href="https://github.com/search?q=author%3AVeerbhadraMahant+is%3Apr+is%3Amerged+-user%3AVeerbhadraMahant&type=pullrequests"><img src="assets/opensource.svg" width="880" alt="Selected merged pull requests in RAGFlow, ChurchCRM, NestNAS, AuralisOS and AI-dev-assistant."></a>
-
-<br>
 
 <img src="assets/head-github.svg" width="880" alt="GitHub">
 
@@ -50,8 +44,6 @@
 
 <sub>The koi eats commits. Please keep the koi fed.</sub>
 
-<br><br>
-
 <img src="assets/head-trophies.svg" width="880" alt="Trophies">
 
 <img src="assets/trophies.svg" width="880" alt="First prize at Synapse 1.0 and AiMSA x GfG Web Sprint, 1st Runner-up at Health-a-thon 2026, finalist at International Innovation Challenge 3.0.">
@@ -63,8 +55,6 @@
 <img src="assets/head-tools.svg" width="880" alt="Tools">
 
 <img src="assets/tools.svg" width="880" alt="AI agents, ML and data, Python, TypeScript, FastAPI, PostgreSQL, Docker, GitHub Actions, React and Next.js.">
-
-<br><br>
 
 <a href="mailto:veerbhadramahant59@gmail.com"><img src="assets/contact.svg" width="880" alt="Say hello: veerbhadramahant59@gmail.com."></a>
 
