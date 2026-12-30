@@ -50,7 +50,7 @@
 
 <img src="assets/head-experience.svg" width="880" alt="Experience">
 
-<img src="assets/experience.svg" width="880" alt="Software developer intern at BHSSYEN; Technical Lead and AI and Data Science Executive at MLSC PCCOE; Technical Executive at the International Relations Cell.">
+<img src="assets/experience.svg" width="880" alt="Looking for opportunities. Software developer intern at BHSSYEN; Technical Lead and AI and Data Science Executive at MLSC PCCOE; Technical Executive at the International Relations Cell.">
 
 <img src="assets/head-tools.svg" width="880" alt="Tools">
 

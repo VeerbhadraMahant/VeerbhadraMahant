@@ -380,18 +380,20 @@ def experience():
             ('Jul 2026 to May 2027', 'Technical Lead, MLSC PCCOE', 'Lead a 50-member team. Workshops and hackathons.', COBALT),
             ('Jul 2025 to May 2026', 'AI and Data Science Executive, MLSC', 'AI/ML projects with students; judged two hackathons.', TEAL),
             ('Oct 2024 to Sep 2025', 'Technical Executive, IR Cell', 'Tech ops for Know Japan and Explore Germany 2025.', BROWN)]
-    c = Card(880, 380, 'Experience and leadership. ' + ' '.join(f'{r}, {w}. {d}' for w, r, d, _ in rows))
-    c.add(c.plate(SAND), f'<rect x="42" y="42" width="4" height="290" fill="{INK}"/>')
+    c = Card(880, 456, 'Looking for opportunities. Experience and leadership. ' + ' '.join(f'{r}, {w}. {d}' for w, r, d, _ in rows))
+    c.add(c.plate(SAND), f'<rect x="42" y="46" width="4" height="362" fill="{INK}"/>',
+          shape('triangle', 44, 46, 15, TERRA, 'float'),
+          c.text('Looking for opportunities', 70, 56, 24, TERRA, 800))
     for i, (when, role, detail, fill) in enumerate(rows):
-        y = 48 + i * 82
+        y = 124 + i * 82
         c.add(f'<g class="in" style="animation-delay:{i * .15}s">',
               shape('square' if i == 0 else 'circle', 44, y - 6, 11, fill, 'turn' if i == 0 else 'pop', i * -.5),
               c.text(when, 70, y, 13.5, MUTED, 600), c.text(role, 70, y + 23, 19, INK, 800, maxw=470),
               c.text(detail, 70, y + 44, 14.5, INK, 400, maxw=470), '</g>')
-    c.add(picture('campus', 566, 70, 276), shape('circle', 842, 56, 24, OCHRE, 'float'),
-          c.text('Also: B.E. IT, PCCOE Pune, 2024 to 2028.', 566, 296, 14, INK, 600, maxw=280),
-          c.text('Honors research: diffusion models for', 566, 320, 14, INK, 400, maxw=280),
-          c.text('medical images, with a DDPM U-Net.', 566, 340, 14, INK, 400, maxw=280))
+    c.add(picture('campus', 566, 108, 276), shape('circle', 842, 94, 24, OCHRE, 'float'),
+          c.text('Also: B.E. IT, PCCOE Pune, 2024 to 2028.', 566, 334, 14, INK, 600, maxw=280),
+          c.text('Honors research: diffusion models for', 566, 358, 14, INK, 400, maxw=280),
+          c.text('medical images, with a DDPM U-Net.', 566, 378, 14, INK, 400, maxw=280))
     c.add(c.frame())
     c.save('experience')
 
