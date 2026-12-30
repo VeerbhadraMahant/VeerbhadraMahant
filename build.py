@@ -19,7 +19,7 @@ from xml.dom import minidom
 from xml.sax.saxutils import escape
 
 USER = 'VeerbhadraMahant'
-DAYS = 31  # span of the commits-per-day graph
+DAYS = 75  # span of the commits-per-day graph
 ROOT = Path(__file__).parent
 OUT = ROOT / 'assets'
 
@@ -592,21 +592,26 @@ def commits(counts):
     total, top = sum(counts.values()), max(counts.values()) or 1
     c = Card(880, 320, f'Commits per day, last {len(counts)} days: {total} in total. '
              + ', '.join(f'{d}: {n}' for d, n in counts.items() if n))
-    c.css = ('.rise{transform-box:fill-box;transform-origin:center bottom;animation:rise .9s cubic-bezier(.23,1,.32,1) backwards}'
-             '@keyframes rise{from{transform:scaleY(0)}}')
+    c.css = ('.line{stroke-dasharray:1;animation:line 1.6s cubic-bezier(.23,1,.32,1) backwards}'
+             '@keyframes line{from{stroke-dashoffset:1}}')
     c.add(c.plate(SAND), c.text('Commits, day by day', 28, 46, 28, INK, 800),
           c.text(f'{total:,} in the last {len(counts)} days', 846, 44, 16, MUTED, 600, 'end'))
-    base, tall, step = 266, 170, 824 / len(counts)
-    for i, (day, n) in enumerate(counts.items()):
-        x, when = 28 + i * step, date.fromisoformat(day)
-        h = max(round(tall * n / top), 5 if n else 2)
-        fill = TERRA if n == top else (COBALT, TEAL)[i % 2] if n else MUTED
-        c.add(f'<rect class="rise" style="animation-delay:{i * .025:.3f}s" x="{x + 3:.1f}" y="{base - h}" width="{step - 6:.1f}" height="{h}" fill="{fill}"/>',
-              c.text(str(when.day), x + step / 2, base + 18, 11, INK, 600, 'middle'))
+    base, tall, step, values = 266, 170, 824 / len(counts), list(counts.values())
+    points = [(28 + (i + .5) * step, base - tall * n / top) for i, n in enumerate(values)]
+    path = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in points)
+    c.add(f'<path d="{path}L{points[-1][0]:.1f} {base}L{points[0][0]:.1f} {base}Z" fill="{COBALT}" opacity=".16"/>',
+          f'<path class="line" pathLength="1" d="{path}" fill="none" stroke="{COBALT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
+    for i, ((day, n), (x, y)) in enumerate(zip(counts.items(), points)):
+        when = date.fromisoformat(day)
+        if (len(values) - 1 - i) % 5 == 0:  # every fifth day, counting back from today
+            c.add(c.text(str(when.day), x, base + 18, 11, INK, 600, 'middle'))
         if n:
-            c.add(c.text(str(n), x + step / 2, base - h - 6, 11, INK, 800, 'middle', maxw=step - 2))
+            c.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{TERRA if n == top else COBALT}" stroke="{SAND}" stroke-width="2"/>')
+            # label only peaks and the latest day, so numbers never sit on the line
+            if i == len(values) - 1 or n > max(values[max(i - 3, 0):i], default=0) and n >= max(values[i + 1:i + 4], default=0):
+                c.add(c.text(str(n), x, y - 10, 12, INK, 800, 'middle'))
         if i == 0 or when.day == 1:
-            c.add(c.text(when.strftime('%b'), x + 3, base + 36, 12, MUTED, 600))
+            c.add(c.text(when.strftime('%b'), x - step / 2 + 3, base + 36, 12, MUTED, 600))
     c.add(f'<rect x="28" y="{base}" width="824" height="3" fill="{INK}"/>', c.frame())
     c.save('commits')
 
