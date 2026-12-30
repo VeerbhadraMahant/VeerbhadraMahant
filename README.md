@@ -24,7 +24,7 @@
 <a href="https://github.com/VeerbhadraMahant/AmazonML2026"><img src="assets/project-amazonml2026.svg" width="410" alt="Entity resolution for Amazon ML Challenge 2026, macro F0.5 0.963."></a>
 <a href="https://github.com/VeerbhadraMahant/GeoTrafficModel"><img src="assets/project-geotrafficmodel.svg" width="410" alt="Drone traffic analytics, 1.4 million detections from 4K video."></a>
 <a href="https://github.com/VeerbhadraMahant/Fresight"><img src="assets/project-fresight.svg" width="410" alt="FreightSight: freight rate forecasting and vessel tracking."></a>
-<a href="https://github.com/VeerbhadraMahant/Matruseva"><img src="assets/project-matruseva.svg" width="410" alt="Matrusetu: clinic software for OB-GYN practices, 380+ tests."></a>
+<a href="https://github.com/VeerbhadraMahant/Matruseva"><img src="assets/project-matruseva.svg" width="410" alt="Matrusetu: clinic software for OB-GYN practices, 170+ tests."></a>
 
 <br><br>
 

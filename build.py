@@ -296,7 +296,7 @@ PROJECTS = [
     ('Fresight', 'FreightSight', 'Freight rates and vessel tracking', '80%', 'range on weekly rates',
      'Forecasts by route and vessel type, and has to beat a random walk before I believe it.',
      'statsmodels \u00b7 FastAPI \u00b7 React \u00b7 Cloudflare Workers', TEAL),
-    ('Matruseva', 'Matrusetu', 'Clinic software for OB-GYN practices', '380+', 'tests',
+    ('Matruseva', 'Matrusetu', 'Clinic software for OB-GYN practices', '170+', 'tests',
      'Reads lab reports, takes spoken vitals in Indian languages, flags missed follow-ups. Runner-up build.',
      'Next.js \u00b7 TypeScript \u00b7 Supabase \u00b7 Playwright', COBALT),
 ]
