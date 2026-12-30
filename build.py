@@ -11,7 +11,10 @@ import base64
 import json
 import os
 import random
+import re
+import struct
 import sys
+import tempfile
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -21,6 +24,7 @@ from xml.sax.saxutils import escape
 USER = 'VeerbhadraMahant'
 ROOT = Path(__file__).parent
 OUT = ROOT / 'assets'
+PARTS = Path(tempfile.gettempdir()) / 'profile-cards'  # card parts, only used to build the poster
 
 SAND, SAND2, INK, MUTED = '#EDDCB1', '#E3CC98', '#26211F', '#5A4A3E'
 COBALT, SEA, TEAL, TERRA = '#1A577D', '#12485B', '#236D6B', '#A6481F'
@@ -131,7 +135,8 @@ class Card:
         h = (h or self.h) - 9
         return f'<rect x="{x + 3}" y="{y + 3}" width="{w}" height="{h}" rx="4" fill="none" stroke="{INK}" stroke-width="6"/>'
 
-    def save(self, name):
+    def save(self, name, folder=None):
+        folder = folder or PARTS
         rnd = random.Random(7)
         dots = ''.join(
             f'<circle cx="{rnd.uniform(0, 140):.1f}" cy="{rnd.uniform(0, 140):.1f}" r="{rnd.uniform(.4, 1.1):.1f}" '
@@ -144,8 +149,8 @@ class Card:
                f'<defs><pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse">{dots}</pattern>'
                f'{glyphs}</defs>{"".join(self.body)}</svg>')
         minidom.parseString(svg)  # self-check: a broken card fails the run instead of shipping
-        OUT.mkdir(exist_ok=True)
-        (OUT / f'{name}.svg').write_text(svg, encoding='utf-8')
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f'{name}.svg').write_text(svg, encoding='utf-8')
 
 
 def shape(kind, cx, cy, r, fill, cls='', delay=0, extra=''):
@@ -606,6 +611,85 @@ def recent(nodes):
 
 # ----------------------------------------------------------------
 
+def _size(raw, gif):
+    """Natural size of a part. GIFs are shown 256 px wide, like the koi was before."""
+    if gif:
+        w, h = struct.unpack('<HH', raw[6:10])
+        return 256, round(h * 256 / w)
+    m = re.search(rb'viewBox="0 0 (\d+) (\d+)"', raw)
+    return int(m[1]), int(m[2])
+
+
+def gaps(*marks):
+    """A breathing row of flat shapes between sections."""
+    return {'h': 64, 'marks': marks}
+
+
+def board(title, rows, margin=40, gap=18):
+    """The whole profile on one sand field with grain, drawn as one image so the background never breaks."""
+    W = 880 + 2 * margin
+    body, y = [], margin
+    for row in rows:
+        if isinstance(row, dict):
+            body.append(''.join(shape(k, x, y + row['h'] / 2, r, f, 'pop', i * -.5)
+                                for i, (k, x, r, f) in enumerate(row['marks'])))
+            y += row['h'] + gap
+            continue
+        items = []
+        for item in row:
+            gif = isinstance(item, Path)
+            raw = item.read_bytes() if gif else (PARTS / f'{item}.svg').read_bytes()
+            if not gif:  # entrance animations stall when nested in the poster, so the poster shows each part at rest
+                raw = raw.replace(b'class="in"', b'class=""').replace(b'class="grow"', b'class=""').replace(b'class="drop"', b'class=""')
+                raw = raw.replace(b'class="a cell"', b'class="a"').replace(b'animation:say ', b'animation:none ')
+            w, h = _size(raw, gif)
+            mime = 'image/gif' if gif else 'image/svg+xml'
+            items.append((f'data:{mime};base64,' + base64.b64encode(raw).decode(), w, h))
+        rh = max(h for _, _, h in items)
+        spacing = 10 if len(items) > 4 else gap
+        x = (W - (sum(w for _, w, _ in items) + spacing * (len(items) - 1))) / 2
+        for uri, w, h in items:
+            body.append(f'<image href="{uri}" x="{x:.1f}" y="{y + (rh - h) / 2:.1f}" width="{w}" height="{h}"/>')
+            x += w + spacing
+        if len(row) == 1 and isinstance(row[0], str) and row[0].startswith('head-'):
+            yc = y + rh / 2
+            body.append(shape('triangle', margin / 2, yc, 9, TERRA, 'turn') + shape('square', W - margin / 2, yc, 9, OCHRE, 'pop'))
+        y += rh + gap
+    H = y - gap + margin
+    c = Card(W, H, title)
+    c.add(f'<rect width="{W}" height="{H}" fill="{SAND}"/>', f'<rect width="{W}" height="{H}" fill="url(#grain)"/>', *body)
+    c.save('profile', OUT)
+
+
+def build_board():
+    koi = ROOT / 'koi' / 'koi.gif'
+    rows = [
+        ['hero'], ['ticker'], ['numbers'],
+        ['btn-portfolio', 'btn-resume', 'btn-linkedin', 'btn-leetcode', 'btn-email'],
+        gaps(('circle', 120, 14, OCHRE), ('square', 300, 12, TERRA), ('triangle', 520, 14, TEAL), ('quarter', 760, 16, ORANGE)),
+        ['head-work'],
+        ['project-loanloop', 'project-discern'],
+        ['project-ecg-ppg-pipeline', 'project-memory-manager-iiit-hc'],
+        ['project-amazonml2026', 'project-geotrafficmodel'],
+        ['project-fresight', 'project-matruseva'],
+        gaps(('half', 200, 14, CREAM), ('circle', 480, 10, ORANGE), ('square', 700, 12, OCHRE)),
+        ['head-oss'], ['opensource'],
+        gaps(('triangle', 160, 14, GRASS), ('circle', 400, 12, TERRA), ('quarter', 640, 16, COBALT)),
+        ['head-github'], ['stats', 'streak'], ['contributions'], ['languages', 'recent'],
+    ]
+    if koi.exists():
+        rows.append([koi])
+    rows += [
+        gaps(('square', 240, 12, TEAL), ('circle', 560, 14, OCHRE)),
+        ['head-trophies'], ['trophies'],
+        ['head-experience'], ['experience'],
+        ['head-tools'], ['tools'],
+        gaps(('circle', 180, 12, ORANGE), ('triangle', 460, 14, COBALT), ('square', 740, 12, TERRA)),
+        ['contact'], ['footer'],
+    ]
+    board('Veerbhadra Mahant: profile poster', rows)
+
+
 def main():
     # self-check for the only real logic here
     demo = [{'contributionCount': n} for n in (1, 1, 1, 0, 2, 2, 0)]
@@ -631,6 +715,7 @@ def main():
     languages(data['user']['repositories']['nodes'])
     # search cannot sort by merge date, so sort here
     recent(sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)[:5])
+    build_board()
 
 
 if __name__ == '__main__':
