@@ -334,9 +334,14 @@ def ragflow():
     c.save('ragflow')
 
 
+def drawable(title):
+    """Other people's titles can hold emoji, which the card font would draw as '?'."""
+    return ' '.join(''.join(c for c in title if c in FONT['400']['chars']).split())
+
+
 def opensource(nodes):
     """The newest merged pull requests in other people's repos, redrawn every hour."""
-    rows = [(f'{n["repository"]["name"]} #{n["number"]}', n['title']) for n in nodes]
+    rows = [(f'{n["repository"]["name"]} #{n["number"]}', drawable(n['title'])) for n in nodes]
     c = Card(880, 54 + max(len(rows), 1) * 56, 'Latest merged pull requests. ' + '. '.join(f'{r}: {t}' for r, t in rows))
     c.add(c.plate(SAND))
     for i, (repo, what) in enumerate(rows):
@@ -682,7 +687,7 @@ def recent(nodes):
     c.add(c.plate(TEAL), c.text('Fresh merges', 26, 52, 27, CREAM, 800), mascot('square', 374, 44, 22, OCHRE))
     for i, n in enumerate(nodes):
         y = 96 + i * 44
-        title = n['title']
+        title = drawable(n['title'])
         if width(title, 13.5) > 340:
             while width(title + '...', 13.5) > 340:
                 title = title[:-1]
@@ -728,7 +733,8 @@ def main():
     languages(data['user']['repositories']['nodes'])
     # search cannot sort by merge date, so sort here
     latest = sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)
-    opensource(latest[:6])
+    # the two RAGFlow fixes are already on the big card above
+    opensource([n for n in latest if not (n['repository']['name'] == 'ragflow' and n['number'] in (24384, 24386))][:6])
     recent(latest[:5])
 
 
