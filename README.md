@@ -30,7 +30,7 @@
 
 <img src="assets/head-oss.svg" width="880" alt="Open source">
 
-<a href="https://github.com/infiniflow/ragflow"><img src="assets/ragflow.svg" width="880" alt="RAGFlow: open-source RAG engine with 96.8k stars. Merged pull request 24386 fixes reissued Airtable attachment links."></a>
+<a href="https://github.com/infiniflow/ragflow"><img src="assets/ragflow.svg" width="880" alt="RAGFlow: open-source RAG engine with 96.8k stars. Merged pull requests 24386 and 24384 fix reissued Airtable attachment links and hyphenated PDF text."></a>
 
 <a href="https://github.com/search?q=author%3AVeerbhadraMahant+is%3Apr+is%3Amerged+-user%3AVeerbhadraMahant&type=pullrequests"><img src="assets/opensource.svg" width="880" alt="Selected merged pull requests in RAGFlow, ChurchCRM, NestNAS, AuralisOS and AI-dev-assistant."></a>
 

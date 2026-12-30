@@ -321,27 +321,28 @@ def projects():
 
 def ragflow():
     """The big open source card: the merged RAGFlow fix, on its own."""
-    c = Card(880, 230, 'RAGFlow: open-source RAG engine with 96.8k GitHub stars. Merged pull request 24386 stops reissued Airtable attachment links from reprocessing unchanged records.')
+    c = Card(880, 230, 'RAGFlow: open-source RAG engine with 96.8k GitHub stars. Merged pull request 24386 stops reissued Airtable attachment links from reprocessing unchanged records. Merged pull request 24384 rejoins words hyphenated across consecutive PDF lines.')
     c.add(c.plate(COBALT), shape('circle', 812, 64, 34, OCHRE, 'pop'),
           c.text('RAGFlow', 36, 76, 58, CREAM, 800, maxw=440),
           c.text('Open-source RAG engine, 96.8k GitHub stars', 38, 106, 20, CREAM, 600, maxw=440),
           c.text('96.8k', 36, 190, 62, OCHRE, 800),
           c.text('stars on the project', 40 + width('96.8k', 62, 800), 190, 18, CREAM, 600),
           f'<rect x="478" y="36" width="370" height="152" rx="4" fill="{SAND2}" stroke="{INK}" stroke-width="4"/>',
-          c.text('Merged: PR #24386', 500, 74, 22, INK, 800, maxw=330),
-          c.wrap('Stopped reissued Airtable attachment links from making unchanged records process again on every sync.', 500, 106, 17, INK, 330),
+          c.text('Merged: #24386, #24384', 500, 74, 22, INK, 800, maxw=330),
+          c.wrap('Reissued Airtable links no longer reprocess unchanged records, and words hyphenated across PDF lines are rejoined.', 500, 106, 17, INK, 330),
           c.frame())
     c.save('ragflow')
 
 
 def opensource():
     rows = [('RAGFlow #24386', 'Stopped reissued Airtable links re-processing unchanged records'),
+            ('RAGFlow #24384', 'Rejoined words hyphenated on consecutive PDF lines'),
             ('ChurchCRM #13344', 'Plain-text API keys became SHA-256 hashes, existing keys kept working'),
             ('ChurchCRM #13339', 'Core admins now need finance access to open finance pages'),
             ('NestNAS #88', 'Fixed data races in Go tests and put the race detector in CI'),
             ('AuralisOS #101', 'Closed a path traversal in a script that runs as root'),
             ('AI-dev-assistant #1853', 'Merged two disagreeing dead-code checks into one that works')]
-    c = Card(880, 390, 'Selected merged pull requests. ' + '. '.join(f'{r}: {t}' for r, t in rows))
+    c = Card(880, 446, 'Selected merged pull requests. ' + '. '.join(f'{r}: {t}' for r, t in rows))
     c.add(c.plate(SAND))
     for i, (repo, what) in enumerate(rows):
         y = 26 + i * 56
