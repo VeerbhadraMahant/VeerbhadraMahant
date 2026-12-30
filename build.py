@@ -476,7 +476,7 @@ QUERY = """query($login:String!,$q:String!,$from:DateTime!){
   contributionsCollection{
    totalCommitContributions totalPullRequestContributions totalIssueContributions
    contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}
- merged:search(query:$q,type:ISSUE,first:100){issueCount nodes{... on PullRequest{title number mergedAt repository{name}}}}}"""
+ merged:search(query:$q,type:ISSUE,first:100){issueCount nodes{... on PullRequest{title number url mergedAt repository{name}}}}}"""
 
 
 def fetch():
@@ -617,13 +617,44 @@ def commits(counts):
     c.save('commits-line')
 
 
-def languages(repos):
+def language_sizes(repos):
     sizes = {}
     for repo in repos:
         for edge in repo['languages']['edges']:
             name = edge['node']['name']
             if name != 'Jupyter Notebook':  # notebook outputs are bytes, not code
                 sizes[name] = sizes.get(name, 0) + edge['size']
+    return sizes
+
+
+def site_data(data, days, counts):
+    """The same public numbers as the cards, for the website to read. No timestamp, so an unchanged hour commits nothing."""
+    u = data['user']
+    cc = u['contributionsCollection']
+    levels = ('NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE')
+    current, longest = streaks(days)
+    sizes = language_sizes(u['repositories']['nodes'])
+    merged = sorted(data['merged']['nodes'], key=lambda n: n['mergedAt'], reverse=True)[:6]
+    out = {
+        'total': cc['contributionCalendar']['totalContributions'],
+        'commits': cc['totalCommitContributions'],
+        'pullRequests': cc['totalPullRequestContributions'],
+        'mergedElsewhere': data['merged']['issueCount'],
+        'repos': u['all']['totalCount'],
+        'streak': {'current': current, 'longest': longest},
+        'calendar': [[d['date'], d['contributionCount'], levels.index(d['contributionLevel'])] for d in days],
+        'perDay': [[day, n] for day, n in counts.items()],
+        'languages': [[name, round(100 * size / sum(sizes.values()), 1)]
+                      for name, size in sorted(sizes.items(), key=lambda kv: -kv[1])[:6]],
+        'merged': [{'repo': n['repository']['name'], 'number': n['number'], 'title': n['title'],
+                    'url': n['url'], 'mergedAt': n['mergedAt']} for n in merged],
+    }
+    with open(os.path.join(OUT, 'github.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(out, f, separators=(',', ':'))
+
+
+def languages(repos):
+    sizes = language_sizes(repos)
     total = sum(sizes.values())
     top = sorted(sizes.items(), key=lambda kv: -kv[1])[:6]
     colours = (OCHRE, ORANGE, GRASS, TERRA, CREAM, COBALT)
@@ -688,7 +719,9 @@ def main():
     stats(data)
     streak(days)
     contributions(calendar['weeks'], calendar['totalContributions'])
-    commits(per_day(data['user']['month']['commitContributionsByRepository'], days[-DAYS:]))
+    counts = per_day(data['user']['month']['commitContributionsByRepository'], days[-DAYS:])
+    commits(counts)
+    site_data(data, days, counts)
     ticker(data['merged']['issueCount'])
     languages(data['user']['repositories']['nodes'])
     # search cannot sort by merge date, so sort here
